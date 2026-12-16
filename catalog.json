@@ -1,0 +1,389 @@
+{
+  "appTitle": "Amber's Bedtime Stories",
+  "series": "Bramble and Betty's Adventure",
+  "voice": {
+    "provider": "higgsfield",
+    "model": "seed_audio",
+    "voice_id": "731b4ffe-e95e-59f4-8c00-81608936091f",
+    "voice_type": "preset",
+    "voice_name": "Ainsley",
+    "creditsSpent": 3.2
+  },
+  "chapters": [
+    {
+      "id": "ch01-skating",
+      "chapter": 1,
+      "title": "The Slips and Slides",
+      "folder": "amber-skating",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch01-skating/page_01.png",
+        "chapters/ch01-skating/page_02.png",
+        "chapters/ch01-skating/page_03.png",
+        "chapters/ch01-skating/page_04.png",
+        "chapters/ch01-skating/page_05.png",
+        "chapters/ch01-skating/page_06.png",
+        "chapters/ch01-skating/page_07.png",
+        "chapters/ch01-skating/page_08.png",
+        "chapters/ch01-skating/page_09.png",
+        "chapters/ch01-skating/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch05-cookies",
+      "chapter": 5,
+      "title": "The Cookie Surprise",
+      "folder": "amber-cookies",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch05-cookies/page_01.png",
+        "chapters/ch05-cookies/page_02.png",
+        "chapters/ch05-cookies/page_03.png",
+        "chapters/ch05-cookies/page_04.png",
+        "chapters/ch05-cookies/page_05.png",
+        "chapters/ch05-cookies/page_06.png",
+        "chapters/ch05-cookies/page_07.png",
+        "chapters/ch05-cookies/page_08.png",
+        "chapters/ch05-cookies/page_09.png",
+        "chapters/ch05-cookies/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch06-picnic",
+      "chapter": 6,
+      "title": "The Picnic Puzzle",
+      "folder": "amber-picnic",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch06-picnic/page_01.png",
+        "chapters/ch06-picnic/page_02.png",
+        "chapters/ch06-picnic/page_03.png",
+        "chapters/ch06-picnic/page_04.png",
+        "chapters/ch06-picnic/page_05.png",
+        "chapters/ch06-picnic/page_06.png",
+        "chapters/ch06-picnic/page_07.png",
+        "chapters/ch06-picnic/page_08.png",
+        "chapters/ch06-picnic/page_09.png",
+        "chapters/ch06-picnic/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch07-museum",
+      "chapter": 7,
+      "title": "The Quiet Museum",
+      "folder": "amber-museum",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch07-museum/page_01.png",
+        "chapters/ch07-museum/page_02.png",
+        "chapters/ch07-museum/page_03.png",
+        "chapters/ch07-museum/page_04.png",
+        "chapters/ch07-museum/page_05.png",
+        "chapters/ch07-museum/page_06.png",
+        "chapters/ch07-museum/page_07.png",
+        "chapters/ch07-museum/page_08.png",
+        "chapters/ch07-museum/page_09.png",
+        "chapters/ch07-museum/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch08-fort",
+      "chapter": 8,
+      "title": "The Rainy Day Fort",
+      "folder": "amber-fort",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch08-fort/page_01.png",
+        "chapters/ch08-fort/page_02.png",
+        "chapters/ch08-fort/page_03.png",
+        "chapters/ch08-fort/page_04.png",
+        "chapters/ch08-fort/page_05.png",
+        "chapters/ch08-fort/page_06.png",
+        "chapters/ch08-fort/page_07.png",
+        "chapters/ch08-fort/page_08.png",
+        "chapters/ch08-fort/page_09.png",
+        "chapters/ch08-fort/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch09-garden",
+      "chapter": 9,
+      "title": "The Window Garden",
+      "folder": "amber-garden",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch09-garden/page_01.png",
+        "chapters/ch09-garden/page_02.png",
+        "chapters/ch09-garden/page_03.png",
+        "chapters/ch09-garden/page_04.png",
+        "chapters/ch09-garden/page_05.png",
+        "chapters/ch09-garden/page_06.png",
+        "chapters/ch09-garden/page_07.png",
+        "chapters/ch09-garden/page_08.png",
+        "chapters/ch09-garden/page_09.png",
+        "chapters/ch09-garden/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch10-thankyou",
+      "chapter": 10,
+      "title": "The Thank-You Pictures",
+      "folder": "amber-thankyou",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch10-thankyou/page_01.png",
+        "chapters/ch10-thankyou/page_02.png",
+        "chapters/ch10-thankyou/page_03.png",
+        "chapters/ch10-thankyou/page_04.png",
+        "chapters/ch10-thankyou/page_05.png",
+        "chapters/ch10-thankyou/page_06.png",
+        "chapters/ch10-thankyou/page_07.png",
+        "chapters/ch10-thankyou/page_08.png",
+        "chapters/ch10-thankyou/page_09.png",
+        "chapters/ch10-thankyou/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch11-nest",
+      "chapter": 11,
+      "title": "The Soft Nest",
+      "folder": "amber-nest",
+      "focusWord": "nestle",
+      "focusMeaning": "settle in close and cozy",
+      "focusPages": [
+        6,
+        7,
+        8,
+        10
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch11-nest/page_01.png",
+        "chapters/ch11-nest/page_02.png",
+        "chapters/ch11-nest/page_03.png",
+        "chapters/ch11-nest/page_04.png",
+        "chapters/ch11-nest/page_05.png",
+        "chapters/ch11-nest/page_06.png",
+        "chapters/ch11-nest/page_07.png",
+        "chapters/ch11-nest/page_08.png",
+        "chapters/ch11-nest/page_09.png",
+        "chapters/ch11-nest/page_10.png"
+      ],
+      "audio": "audio/nestle.mp3"
+    },
+    {
+      "id": "ch12-starlight",
+      "chapter": 12,
+      "title": "The Starlight Window",
+      "folder": "amber-starlight",
+      "focusWord": "marvel",
+      "focusMeaning": "look at something wonderful and feel amazed",
+      "focusPages": [
+        6,
+        7,
+        8
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch12-starlight/page_01.png",
+        "chapters/ch12-starlight/page_02.png",
+        "chapters/ch12-starlight/page_03.png",
+        "chapters/ch12-starlight/page_04.png",
+        "chapters/ch12-starlight/page_05.png",
+        "chapters/ch12-starlight/page_06.png",
+        "chapters/ch12-starlight/page_07.png",
+        "chapters/ch12-starlight/page_08.png",
+        "chapters/ch12-starlight/page_09.png",
+        "chapters/ch12-starlight/page_10.png"
+      ],
+      "audio": "audio/marvel.mp3"
+    },
+    {
+      "id": "ch13-lullaby",
+      "chapter": 13,
+      "title": "The Lullaby Bell",
+      "folder": "amber-lullaby",
+      "focusWord": "lullaby",
+      "focusMeaning": "a soft, sleepy song that helps you fall asleep",
+      "focusPages": [
+        6,
+        7,
+        10
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch13-lullaby/page_01.png",
+        "chapters/ch13-lullaby/page_02.png",
+        "chapters/ch13-lullaby/page_03.png",
+        "chapters/ch13-lullaby/page_04.png",
+        "chapters/ch13-lullaby/page_05.png",
+        "chapters/ch13-lullaby/page_06.png",
+        "chapters/ch13-lullaby/page_07.png",
+        "chapters/ch13-lullaby/page_08.png",
+        "chapters/ch13-lullaby/page_09.png",
+        "chapters/ch13-lullaby/page_10.png"
+      ],
+      "audio": "audio/lullaby.mp3"
+    },
+    {
+      "id": "ch14-seashell",
+      "chapter": 14,
+      "title": "The Seashell Treasure",
+      "folder": "amber-seashell",
+      "focusWord": "shimmer",
+      "focusMeaning": "shine with soft, tiny sparkles",
+      "focusPages": [
+        6,
+        7
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch14-seashell/page_01.png",
+        "chapters/ch14-seashell/page_02.png",
+        "chapters/ch14-seashell/page_03.png",
+        "chapters/ch14-seashell/page_04.png",
+        "chapters/ch14-seashell/page_05.png",
+        "chapters/ch14-seashell/page_06.png",
+        "chapters/ch14-seashell/page_07.png",
+        "chapters/ch14-seashell/page_08.png",
+        "chapters/ch14-seashell/page_09.png",
+        "chapters/ch14-seashell/page_10.png"
+      ],
+      "audio": "audio/shimmer.mp3"
+    },
+    {
+      "id": "ch15-hopscotch",
+      "chapter": 15,
+      "title": "The Hopscotch Hop",
+      "folder": "amber-hopscotch",
+      "focusWord": "nimble",
+      "focusMeaning": "quick and light on your feet",
+      "focusPages": [
+        6,
+        7
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch15-hopscotch/page_01.png",
+        "chapters/ch15-hopscotch/page_02.png",
+        "chapters/ch15-hopscotch/page_03.png",
+        "chapters/ch15-hopscotch/page_04.png",
+        "chapters/ch15-hopscotch/page_05.png",
+        "chapters/ch15-hopscotch/page_06.png",
+        "chapters/ch15-hopscotch/page_07.png",
+        "chapters/ch15-hopscotch/page_08.png",
+        "chapters/ch15-hopscotch/page_09.png",
+        "chapters/ch15-hopscotch/page_10.png"
+      ],
+      "audio": "audio/nimble.mp3"
+    },
+    {
+      "id": "ch16-snowflakes",
+      "chapter": 16,
+      "title": "The Paper Snowflakes",
+      "folder": "amber-snowflakes",
+      "focusWord": "delicate",
+      "focusMeaning": "very light and fine — be gentle",
+      "focusPages": [
+        7,
+        8,
+        9
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch16-snowflakes/page_01.png",
+        "chapters/ch16-snowflakes/page_02.png",
+        "chapters/ch16-snowflakes/page_03.png",
+        "chapters/ch16-snowflakes/page_04.png",
+        "chapters/ch16-snowflakes/page_05.png",
+        "chapters/ch16-snowflakes/page_06.png",
+        "chapters/ch16-snowflakes/page_07.png",
+        "chapters/ch16-snowflakes/page_08.png",
+        "chapters/ch16-snowflakes/page_09.png",
+        "chapters/ch16-snowflakes/page_10.png"
+      ],
+      "audio": "audio/delicate.mp3"
+    },
+    {
+      "id": "ch17-pancake",
+      "chapter": 17,
+      "title": "The Funny Pancake Flip",
+      "folder": "amber-socks",
+      "focusWord": "splendid",
+      "focusMeaning": "really, really wonderful",
+      "focusPages": [
+        7,
+        8,
+        9
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch17-pancake/page_01.png",
+        "chapters/ch17-pancake/page_02.png",
+        "chapters/ch17-pancake/page_03.png",
+        "chapters/ch17-pancake/page_04.png",
+        "chapters/ch17-pancake/page_05.png",
+        "chapters/ch17-pancake/page_06.png",
+        "chapters/ch17-pancake/page_07.png",
+        "chapters/ch17-pancake/page_08.png",
+        "chapters/ch17-pancake/page_09.png",
+        "chapters/ch17-pancake/page_10.png"
+      ],
+      "audio": "audio/splendid.mp3"
+    },
+    {
+      "id": "ch18-birdseed",
+      "chapter": 18,
+      "title": "The Birdseed Surprise",
+      "folder": "amber-birdseed",
+      "focusWord": "snug",
+      "focusMeaning": "warm, cozy, and safe",
+      "focusPages": [
+        8,
+        9
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch18-birdseed/page_01.png",
+        "chapters/ch18-birdseed/page_02.png",
+        "chapters/ch18-birdseed/page_03.png",
+        "chapters/ch18-birdseed/page_04.png",
+        "chapters/ch18-birdseed/page_05.png",
+        "chapters/ch18-birdseed/page_06.png",
+        "chapters/ch18-birdseed/page_07.png",
+        "chapters/ch18-birdseed/page_08.png",
+        "chapters/ch18-birdseed/page_09.png",
+        "chapters/ch18-birdseed/page_10.png"
+      ],
+      "audio": "audio/snug.mp3"
+    }
+  ]
+}

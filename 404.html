@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Amber's Bedtime Stories</title>
+<style>
+  :root {
+    --bg: #1a1530;
+    --bg2: #2a2148;
+    --card: #fff8f0;
+    --ink: #2c2440;
+    --soft: #6b5f8a;
+    --accent: #f4a261;
+    --accent2: #e76f51;
+    --chip: #ffd166;
+    --chip-ink: #5a3e00;
+    --ok: #2a9d8f;
+    --shadow: 0 12px 40px rgba(0,0,0,.35);
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; height: 100%;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1200px 800px at 20% 0%, #3a2f66, var(--bg));
+    color: var(--card);
+    overflow: hidden;
+  }
+  button {
+    font: inherit; border: 0; cursor: pointer;
+    background: none; color: inherit;
+  }
+  #app { height: 100%; display: flex; flex-direction: column; }
+
+  /* Library */
+  #library {
+    flex: 1; overflow: auto; padding: 20px 18px 40px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hero {
+    text-align: center; padding: 12px 8px 22px;
+  }
+  .hero h1 {
+    margin: 0; font-size: 1.55rem; font-weight: 700;
+    letter-spacing: .02em;
+  }
+  .hero p {
+    margin: 8px 0 0; color: #cbbfe8; font-size: .95rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .card {
+    background: var(--card);
+    color: var(--ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    text-align: left;
+    padding: 0;
+    transition: transform .15s ease;
+  }
+  .card:active { transform: scale(.98); }
+  .card img {
+    width: 100%; aspect-ratio: 1 / .85; object-fit: cover; display: block;
+    background: #ddd;
+  }
+  .card .meta { padding: 12px 12px 14px; }
+  .card .ch { font-size: .72rem; color: var(--soft); text-transform: uppercase; letter-spacing: .06em; }
+  .card .t { font-size: .95rem; font-weight: 700; margin-top: 2px; line-height: 1.25; }
+  .card .word {
+    display: inline-block; margin-top: 8px;
+    background: var(--chip); color: var(--chip-ink);
+    font-size: .75rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .card .word.none { background: #e8e0f4; color: var(--soft); font-weight: 600; }
+
+  /* Reader */
+  #reader {
+    display: none; flex: 1; flex-direction: column;
+    background: #0f0c1c;
+  }
+  #reader.active { display: flex; }
+  #library.hidden { display: none; }
+
+  .topbar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; min-height: 56px;
+    background: rgba(20,16,40,.92);
+    backdrop-filter: blur(8px);
+  }
+  .topbar .back, .topbar .speak {
+    width: 48px; height: 48px; border-radius: 16px;
+    background: #3a3160; font-size: 1.25rem;
+    display: grid; place-items: center;
+  }
+  .topbar .speak { background: var(--ok); }
+  .topbar .speak.pulse { animation: pulse 1.2s ease infinite; }
+  .topbar .info { flex: 1; min-width: 0; }
+  .topbar .info .title {
+    font-weight: 700; font-size: .95rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .topbar .info .sub { font-size: .78rem; color: #b7a9d8; }
+
+  .stage-wrap {
+    flex: 1; position: relative; display: flex;
+    align-items: center; justify-content: center;
+    padding: 8px 8px 0; min-height: 0;
+  }
+  .stage {
+    position: relative;
+    width: min(100%, 720px); height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    touch-action: pan-y;
+  }
+  #pageImg {
+    max-width: 100%; max-height: 100%;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    user-select: none; -webkit-user-drag: none;
+    background: #222;
+  }
+  .nav-hit {
+    position: absolute; top: 0; bottom: 0; width: 28%;
+    opacity: 0;
+  }
+  .nav-hit.left { left: 0; }
+  .nav-hit.right { right: 0; }
+
+  .word-chip {
+    position: static;
+    transform: none;
+    display: none;
+    align-items: center; gap: 10px;
+    background: rgba(255, 209, 102, .96);
+    color: var(--chip-ink);
+    border-radius: 999px;
+    padding: 12px 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.3);
+    font-weight: 800; font-size: 1.05rem;
+    z-index: 5;
+    border: 3px solid #fff6d6;
+  }
+  .word-chip.show { display: inline-flex; }
+  .word-chip .play-icon { font-size: 1.2rem; }
+  .word-chip .meaning {
+    font-weight: 600; font-size: .82rem; opacity: .85;
+    max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .bottombar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+    background: rgba(20,16,40,.96);
+  }
+  .bottombar .big {
+    flex: 1; height: 56px; border-radius: 18px;
+    background: #3a3160; font-size: 1.1rem; font-weight: 700;
+  }
+  .bottombar .big.primary { background: var(--accent); color: #3a2208; }
+  .bottombar .big:disabled { opacity: .35; }
+  .pager {
+    min-width: 72px; text-align: center;
+    font-weight: 700; font-size: 1rem; color: #d8ccef;
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%);
+    background: rgba(42,157,143,.95); color: white;
+    padding: 10px 16px; border-radius: 999px;
+    font-size: .9rem; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+    z-index: 20;
+  }
+  .toast.show { opacity: 1; }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  @media (max-width: 520px) {
+    .word-chip .meaning { display: none; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="library">
+    <div class="hero">
+      <h1>Amber's Bedtime Stories</h1>
+      <p>Bramble &amp; Betty · Tap a book · Hear tonight's word</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="reader">
+    <div class="topbar">
+      <button class="back" id="btnBack" aria-label="Back to library">←</button>
+      <div class="info">
+        <div class="title" id="readerTitle">Story</div>
+        <div class="sub" id="readerSub"></div>
+      </div>
+        <button class="word-chip" id="wordChip" aria-label="Play tonight's word">
+          <span class="play-icon">🔊</span>
+          <span id="chipWord">word</span>
+          <span class="meaning" id="chipMeaning"></span>
+        </button>
+      <button class="speak" id="btnSpeak" aria-label="Say the word" title="Say the word">🔊</button>
+    </div>
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <button class="nav-hit left" id="hitPrev" aria-label="Previous page"></button>
+        <img id="pageImg" alt="Story page" />
+        <button class="nav-hit right" id="hitNext" aria-label="Next page"></button>
+      </div>
+    </div>
+    <div class="bottombar">
+      <button class="big" id="btnPrev">← Back</button>
+      <div class="pager" id="pager">1 / 10</div>
+      <button class="big primary" id="btnNext">Next →</button>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script type="application/json" id="catalog-data">
+{
+  "appTitle": "Amber's Bedtime Stories",
+  "series": "Bramble and Betty's Adventure",
+  "voice": {
+    "provider": "higgsfield",
+    "model": "seed_audio",
+    "voice_id": "731b4ffe-e95e-59f4-8c00-81608936091f",
+    "voice_type": "preset",
+    "voice_name": "Ainsley",
+    "creditsSpent": 3.2
+  },
+  "chapters": [
+    {
+      "id": "ch01-skating",
+      "chapter": 1,
+      "title": "The Slips and Slides",
+      "folder": "amber-skating",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch01-skating/page_01.png",
+        "chapters/ch01-skating/page_02.png",
+        "chapters/ch01-skating/page_03.png",
+        "chapters/ch01-skating/page_04.png",
+        "chapters/ch01-skating/page_05.png",
+        "chapters/ch01-skating/page_06.png",
+        "chapters/ch01-skating/page_07.png",
+        "chapters/ch01-skating/page_08.png",
+        "chapters/ch01-skating/page_09.png",
+        "chapters/ch01-skating/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch05-cookies",
+      "chapter": 5,
+      "title": "The Cookie Surprise",
+      "folder": "amber-cookies",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch05-cookies/page_01.png",
+        "chapters/ch05-cookies/page_02.png",
+        "chapters/ch05-cookies/page_03.png",
+        "chapters/ch05-cookies/page_04.png",
+        "chapters/ch05-cookies/page_05.png",
+        "chapters/ch05-cookies/page_06.png",
+        "chapters/ch05-cookies/page_07.png",
+        "chapters/ch05-cookies/page_08.png",
+        "chapters/ch05-cookies/page_09.png",
+        "chapters/ch05-cookies/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch06-picnic",
+      "chapter": 6,
+      "title": "The Picnic Puzzle",
+      "folder": "amber-picnic",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch06-picnic/page_01.png",
+        "chapters/ch06-picnic/page_02.png",
+        "chapters/ch06-picnic/page_03.png",
+        "chapters/ch06-picnic/page_04.png",
+        "chapters/ch06-picnic/page_05.png",
+        "chapters/ch06-picnic/page_06.png",
+        "chapters/ch06-picnic/page_07.png",
+        "chapters/ch06-picnic/page_08.png",
+        "chapters/ch06-picnic/page_09.png",
+        "chapters/ch06-picnic/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch07-museum",
+      "chapter": 7,
+      "title": "The Quiet Museum",
+      "folder": "amber-museum",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch07-museum/page_01.png",
+        "chapters/ch07-museum/page_02.png",
+        "chapters/ch07-museum/page_03.png",
+        "chapters/ch07-museum/page_04.png",
+        "chapters/ch07-museum/page_05.png",
+        "chapters/ch07-museum/page_06.png",
+        "chapters/ch07-museum/page_07.png",
+        "chapters/ch07-museum/page_08.png",
+        "chapters/ch07-museum/page_09.png",
+        "chapters/ch07-museum/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch08-fort",
+      "chapter": 8,
+      "title": "The Rainy Day Fort",
+      "folder": "amber-fort",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch08-fort/page_01.png",
+        "chapters/ch08-fort/page_02.png",
+        "chapters/ch08-fort/page_03.png",
+        "chapters/ch08-fort/page_04.png",
+        "chapters/ch08-fort/page_05.png",
+        "chapters/ch08-fort/page_06.png",
+        "chapters/ch08-fort/page_07.png",
+        "chapters/ch08-fort/page_08.png",
+        "chapters/ch08-fort/page_09.png",
+        "chapters/ch08-fort/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch09-garden",
+      "chapter": 9,
+      "title": "The Window Garden",
+      "folder": "amber-garden",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch09-garden/page_01.png",
+        "chapters/ch09-garden/page_02.png",
+        "chapters/ch09-garden/page_03.png",
+        "chapters/ch09-garden/page_04.png",
+        "chapters/ch09-garden/page_05.png",
+        "chapters/ch09-garden/page_06.png",
+        "chapters/ch09-garden/page_07.png",
+        "chapters/ch09-garden/page_08.png",
+        "chapters/ch09-garden/page_09.png",
+        "chapters/ch09-garden/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch10-thankyou",
+      "chapter": 10,
+      "title": "The Thank-You Pictures",
+      "folder": "amber-thankyou",
+      "focusWord": null,
+      "focusMeaning": null,
+      "focusPages": [],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch10-thankyou/page_01.png",
+        "chapters/ch10-thankyou/page_02.png",
+        "chapters/ch10-thankyou/page_03.png",
+        "chapters/ch10-thankyou/page_04.png",
+        "chapters/ch10-thankyou/page_05.png",
+        "chapters/ch10-thankyou/page_06.png",
+        "chapters/ch10-thankyou/page_07.png",
+        "chapters/ch10-thankyou/page_08.png",
+        "chapters/ch10-thankyou/page_09.png",
+        "chapters/ch10-thankyou/page_10.png"
+      ],
+      "audio": null
+    },
+    {
+      "id": "ch11-nest",
+      "chapter": 11,
+      "title": "The Soft Nest",
+      "folder": "amber-nest",
+      "focusWord": "nestle",
+      "focusMeaning": "settle in close and cozy",
+      "focusPages": [
+        6,
+        7,
+        8,
+        10
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch11-nest/page_01.png",
+        "chapters/ch11-nest/page_02.png",
+        "chapters/ch11-nest/page_03.png",
+        "chapters/ch11-nest/page_04.png",
+        "chapters/ch11-nest/page_05.png",
+        "chapters/ch11-nest/page_06.png",
+        "chapters/ch11-nest/page_07.png",
+        "chapters/ch11-nest/page_08.png",
+        "chapters/ch11-nest/page_09.png",
+        "chapters/ch11-nest/page_10.png"
+      ],
+      "audio": "audio/nestle.mp3"
+    },
+    {
+      "id": "ch12-starlight",
+      "chapter": 12,
+      "title": "The Starlight Window",
+      "folder": "amber-starlight",
+      "focusWord": "marvel",
+      "focusMeaning": "look at something wonderful and feel amazed",
+      "focusPages": [
+        6,
+        7,
+        8
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch12-starlight/page_01.png",
+        "chapters/ch12-starlight/page_02.png",
+        "chapters/ch12-starlight/page_03.png",
+        "chapters/ch12-starlight/page_04.png",
+        "chapters/ch12-starlight/page_05.png",
+        "chapters/ch12-starlight/page_06.png",
+        "chapters/ch12-starlight/page_07.png",
+        "chapters/ch12-starlight/page_08.png",
+        "chapters/ch12-starlight/page_09.png",
+        "chapters/ch12-starlight/page_10.png"
+      ],
+      "audio": "audio/marvel.mp3"
+    },
+    {
+      "id": "ch13-lullaby",
+      "chapter": 13,
+      "title": "The Lullaby Bell",
+      "folder": "amber-lullaby",
+      "focusWord": "lullaby",
+      "focusMeaning": "a soft, sleepy song that helps you fall asleep",
+      "focusPages": [
+        6,
+        7,
+        10
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch13-lullaby/page_01.png",
+        "chapters/ch13-lullaby/page_02.png",
+        "chapters/ch13-lullaby/page_03.png",
+        "chapters/ch13-lullaby/page_04.png",
+        "chapters/ch13-lullaby/page_05.png",
+        "chapters/ch13-lullaby/page_06.png",
+        "chapters/ch13-lullaby/page_07.png",
+        "chapters/ch13-lullaby/page_08.png",
+        "chapters/ch13-lullaby/page_09.png",
+        "chapters/ch13-lullaby/page_10.png"
+      ],
+      "audio": "audio/lullaby.mp3"
+    },
+    {
+      "id": "ch14-seashell",
+      "chapter": 14,
+      "title": "The Seashell Treasure",
+      "folder": "amber-seashell",
+      "focusWord": "shimmer",
+      "focusMeaning": "shine with soft, tiny sparkles",
+      "focusPages": [
+        6,
+        7
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch14-seashell/page_01.png",
+        "chapters/ch14-seashell/page_02.png",
+        "chapters/ch14-seashell/page_03.png",
+        "chapters/ch14-seashell/page_04.png",
+        "chapters/ch14-seashell/page_05.png",
+        "chapters/ch14-seashell/page_06.png",
+        "chapters/ch14-seashell/page_07.png",
+        "chapters/ch14-seashell/page_08.png",
+        "chapters/ch14-seashell/page_09.png",
+        "chapters/ch14-seashell/page_10.png"
+      ],
+      "audio": "audio/shimmer.mp3"
+    },
+    {
+      "id": "ch15-hopscotch",
+      "chapter": 15,
+      "title": "The Hopscotch Hop",
+      "folder": "amber-hopscotch",
+      "focusWord": "nimble",
+      "focusMeaning": "quick and light on your feet",
+      "focusPages": [
+        6,
+        7
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch15-hopscotch/page_01.png",
+        "chapters/ch15-hopscotch/page_02.png",
+        "chapters/ch15-hopscotch/page_03.png",
+        "chapters/ch15-hopscotch/page_04.png",
+        "chapters/ch15-hopscotch/page_05.png",
+        "chapters/ch15-hopscotch/page_06.png",
+        "chapters/ch15-hopscotch/page_07.png",
+        "chapters/ch15-hopscotch/page_08.png",
+        "chapters/ch15-hopscotch/page_09.png",
+        "chapters/ch15-hopscotch/page_10.png"
+      ],
+      "audio": "audio/nimble.mp3"
+    },
+    {
+      "id": "ch16-snowflakes",
+      "chapter": 16,
+      "title": "The Paper Snowflakes",
+      "folder": "amber-snowflakes",
+      "focusWord": "delicate",
+      "focusMeaning": "very light and fine — be gentle",
+      "focusPages": [
+        7,
+        8,
+        9
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch16-snowflakes/page_01.png",
+        "chapters/ch16-snowflakes/page_02.png",
+        "chapters/ch16-snowflakes/page_03.png",
+        "chapters/ch16-snowflakes/page_04.png",
+        "chapters/ch16-snowflakes/page_05.png",
+        "chapters/ch16-snowflakes/page_06.png",
+        "chapters/ch16-snowflakes/page_07.png",
+        "chapters/ch16-snowflakes/page_08.png",
+        "chapters/ch16-snowflakes/page_09.png",
+        "chapters/ch16-snowflakes/page_10.png"
+      ],
+      "audio": "audio/delicate.mp3"
+    },
+    {
+      "id": "ch17-pancake",
+      "chapter": 17,
+      "title": "The Funny Pancake Flip",
+      "folder": "amber-socks",
+      "focusWord": "splendid",
+      "focusMeaning": "really, really wonderful",
+      "focusPages": [
+        7,
+        8,
+        9
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch17-pancake/page_01.png",
+        "chapters/ch17-pancake/page_02.png",
+        "chapters/ch17-pancake/page_03.png",
+        "chapters/ch17-pancake/page_04.png",
+        "chapters/ch17-pancake/page_05.png",
+        "chapters/ch17-pancake/page_06.png",
+        "chapters/ch17-pancake/page_07.png",
+        "chapters/ch17-pancake/page_08.png",
+        "chapters/ch17-pancake/page_09.png",
+        "chapters/ch17-pancake/page_10.png"
+      ],
+      "audio": "audio/splendid.mp3"
+    },
+    {
+      "id": "ch18-birdseed",
+      "chapter": 18,
+      "title": "The Birdseed Surprise",
+      "folder": "amber-birdseed",
+      "focusWord": "snug",
+      "focusMeaning": "warm, cozy, and safe",
+      "focusPages": [
+        8,
+        9
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch18-birdseed/page_01.png",
+        "chapters/ch18-birdseed/page_02.png",
+        "chapters/ch18-birdseed/page_03.png",
+        "chapters/ch18-birdseed/page_04.png",
+        "chapters/ch18-birdseed/page_05.png",
+        "chapters/ch18-birdseed/page_06.png",
+        "chapters/ch18-birdseed/page_07.png",
+        "chapters/ch18-birdseed/page_08.png",
+        "chapters/ch18-birdseed/page_09.png",
+        "chapters/ch18-birdseed/page_10.png"
+      ],
+      "audio": "audio/snug.mp3"
+    }
+  ]
+}
+</script>
+<audio id="audio" preload="auto"></audio>
+
+<script>
+const state = {
+  catalog: null,
+  chapter: null,
+  page: 1,
+  audioUnlocked: false,
+  lastSpokenPage: null,
+};
+
+const el = {
+  library: document.getElementById('library'),
+  reader: document.getElementById('reader'),
+  grid: document.getElementById('grid'),
+  pageImg: document.getElementById('pageImg'),
+  readerTitle: document.getElementById('readerTitle'),
+  readerSub: document.getElementById('readerSub'),
+  pager: document.getElementById('pager'),
+  btnPrev: document.getElementById('btnPrev'),
+  btnNext: document.getElementById('btnNext'),
+  btnBack: document.getElementById('btnBack'),
+  btnSpeak: document.getElementById('btnSpeak'),
+  wordChip: document.getElementById('wordChip'),
+  chipWord: document.getElementById('chipWord'),
+  chipMeaning: document.getElementById('chipMeaning'),
+  audio: document.getElementById('audio'),
+  toast: document.getElementById('toast'),
+  stage: document.getElementById('stage'),
+  hitPrev: document.getElementById('hitPrev'),
+  hitNext: document.getElementById('hitNext'),
+};
+
+function toast(msg) {
+  el.toast.textContent = msg;
+  el.toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.toast.classList.remove('show'), 2200);
+}
+
+function isFocusPage() {
+  const ch = state.chapter;
+  if (!ch || !ch.focusWord) return false;
+  return ch.focusPages.includes(state.page);
+}
+
+function updateChrome() {
+  const ch = state.chapter;
+  const n = ch.pageCount;
+  el.pager.textContent = state.page + ' / ' + n;
+  el.btnPrev.disabled = state.page <= 1;
+  el.btnNext.disabled = state.page >= n;
+  el.btnNext.textContent = state.page >= n ? 'Done ✓' : 'Next →';
+
+  const focus = isFocusPage();
+  if (focus) {
+    el.wordChip.classList.add('show');
+    el.chipWord.textContent = ch.focusWord;
+    el.chipMeaning.textContent = ch.focusMeaning || '';
+    el.btnSpeak.classList.add('pulse');
+    el.btnSpeak.disabled = false;
+    el.readerSub.textContent = "Tonight's word: " + ch.focusWord;
+  } else {
+    el.wordChip.classList.remove('show');
+    el.btnSpeak.classList.remove('pulse');
+    el.btnSpeak.disabled = !ch.focusWord;
+    el.readerSub.textContent = ch.focusWord
+      ? ('Chapter ' + ch.chapter + ' · word: ' + ch.focusWord)
+      : ('Chapter ' + ch.chapter);
+  }
+}
+
+function showPage() {
+  const ch = state.chapter;
+  const src = ch.pages[state.page - 1];
+  el.pageImg.src = src;
+  updateChrome();
+  if (isFocusPage() && state.lastSpokenPage !== state.page) {
+    // Auto-play shortly after page shows (needs prior user gesture on many browsers)
+    setTimeout(() => playFocusWord(false), 350);
+  }
+}
+
+function openChapter(ch) {
+  state.chapter = ch;
+  state.page = 1;
+  state.lastSpokenPage = null;
+  el.readerTitle.textContent = 'Ch ' + ch.chapter + ' · ' + ch.title;
+  el.library.classList.add('hidden');
+  el.reader.classList.add('active');
+  if (ch.audio) {
+    el.audio.src = ch.audio;
+    el.audio.load();
+  } else {
+    el.audio.removeAttribute('src');
+  }
+  showPage();
+}
+
+function closeReader() {
+  el.audio.pause();
+  el.reader.classList.remove('active');
+  el.library.classList.remove('hidden');
+  state.chapter = null;
+}
+
+function nextPage() {
+  const ch = state.chapter;
+  if (state.page >= ch.pageCount) {
+    closeReader();
+    return;
+  }
+  state.page += 1;
+  showPage();
+}
+
+function prevPage() {
+  if (state.page <= 1) return;
+  state.page -= 1;
+  showPage();
+}
+
+function playFocusWord(force) {
+  const ch = state.chapter;
+  if (!ch || !ch.focusWord) {
+    toast('No focus word in this chapter');
+    return;
+  }
+  if (!force && !isFocusPage()) return;
+
+  state.lastSpokenPage = state.page;
+  state.audioUnlocked = true;
+
+  if (ch.audio) {
+    el.audio.currentTime = 0;
+    const p = el.audio.play();
+    if (p && p.catch) {
+      p.catch((err) => {
+        // Browsers block sound until a tap. Keep the recorded voice and ask for a tap.
+        if (err && err.name === 'NotAllowedError') {
+          toast('Tap the yellow word to hear it');
+          return;
+        }
+        speakBrowser(ch.focusWord, ch.focusMeaning);
+      });
+    }
+  } else {
+    speakBrowser(ch.focusWord, ch.focusMeaning);
+  }
+}
+
+function speakBrowser(word, meaning) {
+  if (!window.speechSynthesis) {
+    toast('Audio not available offline');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(
+    word + '. ' + word + ' means ' + (meaning || 'a special word') + '.'
+  );
+  u.rate = 0.85;
+  u.pitch = 1.05;
+  window.speechSynthesis.speak(u);
+  toast('Using device voice');
+}
+
+function renderLibrary() {
+  const frag = document.createDocumentFragment();
+  for (const ch of state.catalog.chapters) {
+    const btn = document.createElement('button');
+    btn.className = 'card';
+    btn.type = 'button';
+    const cover = ch.pages[0];
+    btn.innerHTML =
+      '<img loading="lazy" src="' + cover + '" alt="" />' +
+      '<div class="meta">' +
+        '<div class="ch">Chapter ' + ch.chapter + '</div>' +
+        '<div class="t">' + ch.title + '</div>' +
+        (ch.focusWord
+          ? '<span class="word">Word: ' + ch.focusWord + '</span>'
+          : '<span class="word none">Story</span>') +
+      '</div>';
+    btn.addEventListener('click', () => openChapter(ch));
+    frag.appendChild(btn);
+  }
+  el.grid.appendChild(frag);
+}
+
+/* Swipe */
+let touchX = null;
+el.stage.addEventListener('touchstart', (e) => {
+  touchX = e.changedTouches[0].clientX;
+}, { passive: true });
+el.stage.addEventListener('touchend', (e) => {
+  if (touchX == null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) < 50) return;
+  if (dx < 0) nextPage();
+  else prevPage();
+}, { passive: true });
+
+el.btnBack.addEventListener('click', closeReader);
+el.btnPrev.addEventListener('click', prevPage);
+el.btnNext.addEventListener('click', nextPage);
+el.hitPrev.addEventListener('click', prevPage);
+el.hitNext.addEventListener('click', nextPage);
+el.btnSpeak.addEventListener('click', () => playFocusWord(true));
+el.wordChip.addEventListener('click', (e) => {
+  e.stopPropagation();
+  playFocusWord(true);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!state.chapter) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextPage(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prevPage(); }
+  if (e.key === 'Escape') closeReader();
+  if (e.key === 'p' || e.key === 'P') playFocusWord(true);
+});
+
+function loadCatalog() {
+  const embedded = document.getElementById('catalog-data');
+  if (embedded && embedded.textContent.trim()) {
+    try {
+      state.catalog = JSON.parse(embedded.textContent);
+      renderLibrary();
+      return;
+    } catch (e) { console.warn('embedded catalog parse failed', e); }
+  }
+  fetch('catalog.json')
+    .then(r => r.json())
+    .then(data => { state.catalog = data; renderLibrary(); })
+    .catch(err => {
+      el.grid.innerHTML = '<p style="padding:20px">Could not load stories. Keep catalog.json next to index.html, or open via a local server.</p>';
+      console.error(err);
+    });
+}
+loadCatalog();
+</script>
+</body>
+</html>
