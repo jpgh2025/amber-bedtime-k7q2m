@@ -384,6 +384,200 @@
         "chapters/ch18-birdseed/page_10.png"
       ],
       "audio": "audio/snug.mp3"
+    },
+    {
+      "id": "ch19-gingerbread",
+      "chapter": 19,
+      "title": "The Gingerbread House",
+      "folder": "amber-gingerbread",
+      "focusWord": "cheerful",
+      "focusMeaning": "happy and smiley, with a warm, glad feeling",
+      "focusPages": [
+        7,
+        8
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch19-gingerbread/page_01.png",
+        "chapters/ch19-gingerbread/page_02.png",
+        "chapters/ch19-gingerbread/page_03.png",
+        "chapters/ch19-gingerbread/page_04.png",
+        "chapters/ch19-gingerbread/page_05.png",
+        "chapters/ch19-gingerbread/page_06.png",
+        "chapters/ch19-gingerbread/page_07.png",
+        "chapters/ch19-gingerbread/page_08.png",
+        "chapters/ch19-gingerbread/page_09.png",
+        "chapters/ch19-gingerbread/page_10.png"
+      ],
+      "audio": "audio/cheerful.mp3"
+    },
+    {
+      "id": "ch20-lanterns",
+      "chapter": 20,
+      "title": "The Little Paper Lanterns",
+      "folder": "amber-lanterns",
+      "focusWord": "radiant",
+      "focusMeaning": "shining with a warm, happy light",
+      "focusPages": [
+        7,
+        8,
+        9
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch20-lanterns/page_01.png",
+        "chapters/ch20-lanterns/page_02.png",
+        "chapters/ch20-lanterns/page_03.png",
+        "chapters/ch20-lanterns/page_04.png",
+        "chapters/ch20-lanterns/page_05.png",
+        "chapters/ch20-lanterns/page_06.png",
+        "chapters/ch20-lanterns/page_07.png",
+        "chapters/ch20-lanterns/page_08.png",
+        "chapters/ch20-lanterns/page_09.png",
+        "chapters/ch20-lanterns/page_10.png"
+      ],
+      "audio": "audio/radiant.mp3"
+    },
+    {
+      "id": "ch21-leafboats",
+      "chapter": 21,
+      "title": "The Little Leaf Boats",
+      "folder": "amber-leafboats",
+      "focusWord": "glide",
+      "focusMeaning": "move along smoothly and softly, without any bumps",
+      "focusPages": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch21-leafboats/page_01.png",
+        "chapters/ch21-leafboats/page_02.png",
+        "chapters/ch21-leafboats/page_03.png",
+        "chapters/ch21-leafboats/page_04.png",
+        "chapters/ch21-leafboats/page_05.png",
+        "chapters/ch21-leafboats/page_06.png",
+        "chapters/ch21-leafboats/page_07.png",
+        "chapters/ch21-leafboats/page_08.png",
+        "chapters/ch21-leafboats/page_09.png",
+        "chapters/ch21-leafboats/page_10.png"
+      ],
+      "audio": "audio/glide.mp3"
+    },
+    {
+      "id": "ch22-shadows",
+      "chapter": 22,
+      "title": "The Cozy Shadow Puppets",
+      "folder": "amber-shadows",
+      "focusWord": "curious",
+      "focusMeaning": "wanting to learn more and asking questions about how things work",
+      "focusPages": [
+        2,
+        5,
+        6,
+        9
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch22-shadows/page_01.png",
+        "chapters/ch22-shadows/page_02.png",
+        "chapters/ch22-shadows/page_03.png",
+        "chapters/ch22-shadows/page_04.png",
+        "chapters/ch22-shadows/page_05.png",
+        "chapters/ch22-shadows/page_06.png",
+        "chapters/ch22-shadows/page_07.png",
+        "chapters/ch22-shadows/page_08.png",
+        "chapters/ch22-shadows/page_09.png",
+        "chapters/ch22-shadows/page_10.png"
+      ],
+      "audio": "audio/curious.mp3"
+    },
+    {
+      "id": "ch23-teapot",
+      "chapter": 23,
+      "title": "The Teapot's Little Song",
+      "folder": "amber-teapot",
+      "focusWord": "murmur",
+      "focusMeaning": "a soft, gentle, quiet sound, like a tiny whisper",
+      "focusPages": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        10
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch23-teapot/page_01.png",
+        "chapters/ch23-teapot/page_02.png",
+        "chapters/ch23-teapot/page_03.png",
+        "chapters/ch23-teapot/page_04.png",
+        "chapters/ch23-teapot/page_05.png",
+        "chapters/ch23-teapot/page_06.png",
+        "chapters/ch23-teapot/page_07.png",
+        "chapters/ch23-teapot/page_08.png",
+        "chapters/ch23-teapot/page_09.png",
+        "chapters/ch23-teapot/page_10.png"
+      ],
+      "audio": "audio/murmur.mp3"
+    },
+    {
+      "id": "ch24-blanket-train",
+      "chapter": 24,
+      "title": "The Cozy Blanket Train",
+      "folder": "amber-blanket-train",
+      "focusWord": "meander",
+      "focusMeaning": "wander along slowly and gently, curving around with no rush",
+      "focusPages": [
+        2,
+        7,
+        9
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch24-blanket-train/page_01.png",
+        "chapters/ch24-blanket-train/page_02.png",
+        "chapters/ch24-blanket-train/page_03.png",
+        "chapters/ch24-blanket-train/page_04.png",
+        "chapters/ch24-blanket-train/page_05.png",
+        "chapters/ch24-blanket-train/page_06.png",
+        "chapters/ch24-blanket-train/page_07.png",
+        "chapters/ch24-blanket-train/page_08.png",
+        "chapters/ch24-blanket-train/page_09.png",
+        "chapters/ch24-blanket-train/page_10.png"
+      ],
+      "audio": "audio/meander.mp3"
+    },
+    {
+      "id": "ch25-twinkle-lights",
+      "chapter": 25,
+      "title": "The Twinkle Lights",
+      "folder": "amber-twinkle-lights",
+      "focusWord": "twinkle",
+      "focusMeaning": "blink on and off with a tiny, soft, sparkling light",
+      "focusPages": [
+        2,
+        4,
+        8,
+        10
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch25-twinkle-lights/page_01.png",
+        "chapters/ch25-twinkle-lights/page_02.png",
+        "chapters/ch25-twinkle-lights/page_03.png",
+        "chapters/ch25-twinkle-lights/page_04.png",
+        "chapters/ch25-twinkle-lights/page_05.png",
+        "chapters/ch25-twinkle-lights/page_06.png",
+        "chapters/ch25-twinkle-lights/page_07.png",
+        "chapters/ch25-twinkle-lights/page_08.png",
+        "chapters/ch25-twinkle-lights/page_09.png",
+        "chapters/ch25-twinkle-lights/page_10.png"
+      ],
+      "audio": "audio/twinkle.mp3"
     }
   ]
 }
