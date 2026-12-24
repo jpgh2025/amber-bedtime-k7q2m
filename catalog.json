@@ -606,6 +606,33 @@
         "chapters/ch26-puzzle/page_10.png"
       ],
       "audio": "audio/tranquil.mp3"
+    },
+    {
+      "id": "ch27-ribbons",
+      "chapter": 27,
+      "title": "The Little Wrapping Ribbons",
+      "folder": "amber-ribbons",
+      "focusWord": "generous",
+      "focusMeaning": "happy to share and give kindly to others",
+      "focusPages": [
+        2,
+        6,
+        8
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch27-ribbons/page_01.png",
+        "chapters/ch27-ribbons/page_02.png",
+        "chapters/ch27-ribbons/page_03.png",
+        "chapters/ch27-ribbons/page_04.png",
+        "chapters/ch27-ribbons/page_05.png",
+        "chapters/ch27-ribbons/page_06.png",
+        "chapters/ch27-ribbons/page_07.png",
+        "chapters/ch27-ribbons/page_08.png",
+        "chapters/ch27-ribbons/page_09.png",
+        "chapters/ch27-ribbons/page_10.png"
+      ],
+      "audio": "audio/generous.mp3"
     }
   ]
 }
