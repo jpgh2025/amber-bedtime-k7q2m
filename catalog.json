@@ -633,6 +633,33 @@
         "chapters/ch27-ribbons/page_10.png"
       ],
       "audio": "audio/generous.mp3"
+    },
+    {
+      "id": "ch28-cocoa",
+      "chapter": 28,
+      "title": "The Warm Cocoa Cups",
+      "folder": "amber-cocoa",
+      "focusWord": "savor",
+      "focusMeaning": "to enjoy something slowly, taking your time with every little bit",
+      "focusPages": [
+        2,
+        7,
+        9
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch28-cocoa/page_01.png",
+        "chapters/ch28-cocoa/page_02.png",
+        "chapters/ch28-cocoa/page_03.png",
+        "chapters/ch28-cocoa/page_04.png",
+        "chapters/ch28-cocoa/page_05.png",
+        "chapters/ch28-cocoa/page_06.png",
+        "chapters/ch28-cocoa/page_07.png",
+        "chapters/ch28-cocoa/page_08.png",
+        "chapters/ch28-cocoa/page_09.png",
+        "chapters/ch28-cocoa/page_10.png"
+      ],
+      "audio": "audio/savor.mp3"
     }
   ]
 }
