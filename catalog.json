@@ -714,6 +714,33 @@
         "chapters/ch30-windchime/page_10.png"
       ],
       "audio": "audio/hush.mp3"
+    },
+    {
+      "id": "ch31-memory-box",
+      "chapter": 31,
+      "title": "The Little Memory Box",
+      "folder": "amber-memory-box",
+      "focusWord": "cherish",
+      "focusMeaning": "to love something deeply and take gentle care of it because it is special to your heart",
+      "focusPages": [
+        6,
+        8,
+        10
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch31-memory-box/page_01.png",
+        "chapters/ch31-memory-box/page_02.png",
+        "chapters/ch31-memory-box/page_03.png",
+        "chapters/ch31-memory-box/page_04.png",
+        "chapters/ch31-memory-box/page_05.png",
+        "chapters/ch31-memory-box/page_06.png",
+        "chapters/ch31-memory-box/page_07.png",
+        "chapters/ch31-memory-box/page_08.png",
+        "chapters/ch31-memory-box/page_09.png",
+        "chapters/ch31-memory-box/page_10.png"
+      ],
+      "audio": "audio/cherish.mp3"
     }
   ]
 }
