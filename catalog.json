@@ -769,6 +769,33 @@
         "chapters/ch32-story-stones/page_10.png"
       ],
       "audio": "audio/whimsical.mp3"
+    },
+    {
+      "id": "ch33-button-jar",
+      "chapter": 33,
+      "title": "The Little Button Jar",
+      "folder": "amber-button-jar",
+      "focusWord": "mosaic",
+      "focusMeaning": "a picture made by putting lots of little colorful pieces together",
+      "focusPages": [
+        3,
+        6,
+        8
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch33-button-jar/page_01.png",
+        "chapters/ch33-button-jar/page_02.png",
+        "chapters/ch33-button-jar/page_03.png",
+        "chapters/ch33-button-jar/page_04.png",
+        "chapters/ch33-button-jar/page_05.png",
+        "chapters/ch33-button-jar/page_06.png",
+        "chapters/ch33-button-jar/page_07.png",
+        "chapters/ch33-button-jar/page_08.png",
+        "chapters/ch33-button-jar/page_09.png",
+        "chapters/ch33-button-jar/page_10.png"
+      ],
+      "audio": "audio/mosaic.mp3"
     }
   ]
 }
