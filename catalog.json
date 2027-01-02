@@ -851,6 +851,32 @@
         "chapters/ch35-wish-jar/page_10.png"
       ],
       "audio": "audio/flourish.mp3"
+    },
+    {
+      "id": "ch36-soup-pot",
+      "chapter": 36,
+      "title": "The Little Soup Pot",
+      "folder": "amber-soup-pot",
+      "focusWord": "simmer",
+      "focusMeaning": "to cook slowly and gently, with tiny bubbles and a soft little sound",
+      "focusPages": [
+        2,
+        3
+      ],
+      "pageCount": 10,
+      "pages": [
+        "chapters/ch36-soup-pot/page_01.png",
+        "chapters/ch36-soup-pot/page_02.png",
+        "chapters/ch36-soup-pot/page_03.png",
+        "chapters/ch36-soup-pot/page_04.png",
+        "chapters/ch36-soup-pot/page_05.png",
+        "chapters/ch36-soup-pot/page_06.png",
+        "chapters/ch36-soup-pot/page_07.png",
+        "chapters/ch36-soup-pot/page_08.png",
+        "chapters/ch36-soup-pot/page_09.png",
+        "chapters/ch36-soup-pot/page_10.png"
+      ],
+      "audio": "audio/simmer.mp3"
     }
   ]
 }
